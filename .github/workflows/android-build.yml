@@ -13,9 +13,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: |
-          mkdir -p app && cd app
-          printf 'n\nn\nn\nn\nn\n' | npx --yes @bubblewrap/cli init --manifest=https://centralao-web-9jkl.netlify.app/manifest.webmanifest
+      - name: Build TWA
+        run: |
+          mkdir -p app
+          cd app
+          npx --yes @bubblewrap/cli init --manifest=https://centralao-web-9jkl.netlify.app/manifest.webmanifest
           npx --yes @bubblewrap/cli build
       - uses: actions/upload-artifact@v4
         with:
