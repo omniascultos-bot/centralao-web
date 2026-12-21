@@ -1,0 +1,16 @@
+{
+  "name": "CentralAO",
+  "short_name": "CentralAO",
+  "description": "Comunidade, Mestres e Negócios em Angola",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0F172A",
+  "theme_color": "#F97316",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "48x48",
+      "type": "image/x-icon"
+    }
+  ]
+}
