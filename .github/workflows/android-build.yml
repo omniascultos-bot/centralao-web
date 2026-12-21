@@ -6,10 +6,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: mkdir app && cd app && npx --yes @bubblewrap/cli init --manifest=https://centralao-web-9jkl.netlify.app/manifest.webmanifest && npx --yes @bubblewrap/cli build
+      - run: |
+          mkdir -p app && cd app
+          printf 'n\nn\nn\nn\nn\n' | npx --yes @bubblewrap/cli init --manifest=https://centralao-web-9jkl.netlify.app/manifest.webmanifest
+          npx --yes @bubblewrap/cli build
       - uses: actions/upload-artifact@v4
         with:
           name: centralao-android
