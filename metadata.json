@@ -1,0 +1,8 @@
+{
+  "name": "Remix CentralAO",
+  "description": "Comunidade, Mestres e Negócios em Angola — mercado seguro, profissionais verificados e transporte em Luanda.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
