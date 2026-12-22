@@ -13,11 +13,22 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Configure Bubblewrap
+        run: |
+          mkdir -p "$HOME/.bubblewrap"
+          cat <<EOF > "$HOME/.bubblewrap/config.json"
+          {
+            "jdkPath": "$JAVA_HOME",
+            "androidSdkPath": "$ANDROID_HOME"
+          }
+          EOF
       - name: Build TWA
+        env:
+          CI: "true"
         run: |
           mkdir -p app
           cd app
-          npx --yes @bubblewrap/cli init --manifest=https://centralao-web-9jkl.netlify.app/manifest.webmanifest
+          yes n | npx --yes @bubblewrap/cli init --manifest=https://centralao-web-9jkl.netlify.app/manifest.webmanifest
           npx --yes @bubblewrap/cli build
       - uses: actions/upload-artifact@v4
         with:
